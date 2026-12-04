@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### OpenCode / Playwright artifacts ###
+.playwright-mcp/
+

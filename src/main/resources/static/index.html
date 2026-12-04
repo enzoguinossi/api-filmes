@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -7,14 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Cadastro de Filmes</title>
-    <link rel="stylesheet" href="script.js">
-    <script src="script.js"></script>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <main class="container">
+
+    <p id="mensagem" class="mensagem"></p>
 
     <!-- DADOS DO FILME -->
     <section class="card">
@@ -37,7 +37,7 @@
 
                 <div class="campo">
                     <label for="ano">Ano de Lançamento *</label>
-                    <input type="number" id="ano" min="1888" max="2100" placeholder="Ex: 1972" required>
+                    <input type="number" id="ano" min="1888" max="2040" placeholder="Ex: 1972" required>
                 </div>
 
                 <div class="campo">
@@ -57,7 +57,7 @@
 
                 <div class="campo">
                     <label for="duracao">Duração (Minutos) *</label>
-                    <input type="number" id="duracao" min="1" placeholder="Ex: 175" required>
+                    <input type="number" id="duracao" min="1" max="600" placeholder="Ex: 175" required>
                 </div>
 
                 <div class="campo">
@@ -65,12 +65,13 @@
 
                     <select id="classificacao" required>
                         <option value="">Selecione...</option>
-                        <option value="Livre">Livre</option>
-                        <option value="10 anos">10 anos</option>
-                        <option value="12 anos">12 anos</option>
-                        <option value="14 anos">14 anos</option>
-                        <option value="16 anos">16 anos</option>
-                        <option value="18 anos">18 anos</option>
+                        <option value="L">L (Livre)</option>
+                        <option value="6">6 anos</option>
+                        <option value="10">10 anos</option>
+                        <option value="12">12 anos</option>
+                        <option value="14">14 anos</option>
+                        <option value="16">16 anos</option>
+                        <option value="18">18 anos</option>
                     </select>
                 </div>
 
@@ -114,32 +115,23 @@
         <div class="filtros">
 
             <div class="campo">
-                <label for="filtroTitulo">Título</label>
-                <input type="text" id="filtroTitulo" placeholder="Filtrar por título...">
+                <label for="filtroCampo">Filtrar por</label>
+
+                <select id="filtroCampo">
+                    <option value="titulo">Título</option>
+                    <option value="genero">Gênero</option>
+                    <option value="anoLancamento">Ano</option>
+                    <option value="diretor">Diretor</option>
+                </select>
             </div>
 
             <div class="campo">
-                <label for="filtroGenero">Gênero</label>
-                <input type="text" id="filtroGenero" placeholder="Filtrar por gênero...">
-            </div>
-
-            <div class="campo">
-                <label for="filtroAno">Ano de Lançamento</label>
-                <input type="number" id="filtroAno" placeholder="Ex: 1994">
-            </div>
-
-            <div class="campo">
-                <label for="filtroDiretor">Diretor</label>
-                <input type="text" id="filtroDiretor" placeholder="Filtrar por diretor...">
-            </div>
-
-            <div class="campo">
-                <label for="filtroDuracao">Duração Máxima (Min)</label>
-                <input type="number" id="filtroDuracao" min="1" placeholder="Até X minutos...">
+                <label for="filtroTexto">Pesquisar</label>
+                <input type="search" id="filtroTexto" placeholder="Digite para pesquisar...">
             </div>
 
             <button type="button" class="btn limpar-filtros" id="btnLimparFiltros">
-                Limpar Filtros
+                Limpar
             </button>
 
         </div>
@@ -168,8 +160,7 @@
                     <th>Gênero</th>
                     <th>Diretor</th>
                     <th>Idioma</th>
-                    <th>Duração (Min)</th>
-                    <th>Duração (Hora)</th>
+                    <th>Duração</th>
                     <th>Classificação</th>
                     <th>Nota</th>
                     <th>Avaliação</th>
